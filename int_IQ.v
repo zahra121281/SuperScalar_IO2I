@@ -55,7 +55,7 @@ module InstructionQueue #(
     output wire [DATA_W-1:0]    issue_src0_val,
     output wire                 issue_vsrc1,
     output wire [DATA_W-1:0]    issue_src1_val,
-;
+
     // debug/optional
     output wire [$clog2(DEPTH+1)-1:0] count
 );

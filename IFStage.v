@@ -30,37 +30,58 @@ module IFstage (
     input  wire        clk,
     input  wire        rst,
 
-    // control (later you will add stall/flush/redirect)
-    input  wire        stall,      // if 1, keep PC (no fetch advance)
+    // // control (later you will add stall/flush/redirect)
+    // input  wire        stall,      // if 1, keep PC (no fetch advance)
 
-    output wire [31:0] out_pc,      // PC of instr1
+    input wire [31:0] in_pc,      // PC of instr1
     // output wire [31:0] out_pc4,     // PC+4 of instr2
     output wire [31:0] instruction1,
     // output wire [31:0] instruction2
 );
 
-    reg [31:0] pc_reg;
-
-    // Current fetch addresses
-    assign out_pc  = pc_reg;
-   // assign out_pc4 = pc_reg + 32'd4;
-
     // Instruction memory fetch (2 parallel reads)
     inst_memory InstMem(
         .rst(rst),
-        .addr1(out_pc),
+        .addr1(in_pc),
         // .addr2(out_pc4),
         .instruction1(instruction1),
         // .instruction2(instruction2)
     );
 
-    // PC update: +8 each cycle (2 instructions) unless stalled
-    always @(posedge clk) begin
-        if (rst) begin
-            pc_reg <= 32'd0;
-        end else if (!stall) begin
-            pc_reg <= pc_reg + 32'd4;
-        end
+endmodule
+
+
+
+`timescale 1ns/1ns
+
+module IF2ID(
+    input clk,
+    input rst,
+    input flush,     
+    input EN,        
+    input [31:0] PCplus4In,
+    input [31:0] instructionIn,
+    output reg [31:0] PCplus4OUt,
+    output reg [31:0] instructionOut
+    );
+
+  always @ (posedge clk) begin
+    if (rst) begin
+        PCplus4OUt <= 0;
+        instructionOut <= 0;
     end
+    else if (!EN) begin 
+        PCplus4OUt <= PCplus4OUt;
+        instructionOut <= instructionOut;
+    end
+    else if (flush) begin 
+        PCplus4OUt <= 0;
+        instructionOut <= 0;
+    end
+    else begin 
+        PCplus4OUt <= PCplus4In;
+        instructionOut <= instructionIn;
+    end
+end
 
 endmodule

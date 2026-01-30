@@ -113,9 +113,4 @@ module Scoreboard #(
             end
         end
     end
-
-    // (اختیاری) اگر خواستی برای Decode/Issue هم خروجی بدهی:
-    // - pending[rs]  (آیا در پرواز است؟)
-    // - fu_id[rs]    (کدام FU؟)
-    // - data_avail[rs] (کدام stage؟)
 endmodule

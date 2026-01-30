@@ -87,7 +87,6 @@ module DecodeControl_IO2I_1W #(
     output wire        enq_int_valid,
     output wire        enq_mem_valid
 );
-
     // -----------------------------
     // 1) Classic control decode (based on your controller)
     // -----------------------------
@@ -173,7 +172,6 @@ module DecodeControl_IO2I_1W #(
 
     assign enq_int_valid = dispatch && !to_memq;
     assign enq_mem_valid = dispatch &&  to_memq;
-
 endmodule
 
 
@@ -365,7 +363,6 @@ module DecodeStage_IO2I_1W #(
     always @(*) begin
         uses_rs = 1'b0;
         uses_rt = 1'b0;
-
         if (opcode == 6'b000000) begin
             // R-type
             uses_rs = 1'b1;
