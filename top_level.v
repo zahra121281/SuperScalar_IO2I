@@ -651,6 +651,13 @@ module superScalar (
     // Commit 
     // =========================================================
 
+    data_memory memory(
+        .clk(clk), .rst(rst),
+        mem_read, mem_write,
+        input [31:0] adr, write_data,
+        output reg [31:0] read_data,
+        output [31:0] out1, out2
+    );
 
 
 endmodule
